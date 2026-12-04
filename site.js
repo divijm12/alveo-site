@@ -70,8 +70,12 @@
     transition:transform .2s cubic-bezier(.2,.7,.2,1)}
   .alveo-cc .sw[aria-checked="true"]{background:#e0112b}.alveo-cc .sw[aria-checked="true"]::after{transform:translateX(14px)}
   .alveo-cc .sw:focus-visible{outline:2px solid #ff2d2d;outline-offset:2px}
+  .alveo-cc .sm{display:none}
+  @media (max-width:520px){.alveo-cc h2{display:none}.alveo-cc .lg{display:none}.alveo-cc .sm{display:inline}
+    .alveo-cc p{font-size:12.5px;line-height:1.4}.alveo-cc .row{margin-top:8px}.alveo-cc .row button{height:34px;font-size:13px}
+    .alveo-cc .link{margin-top:6px;font-size:11.5px}}
   @media (max-width:520px){.alveo-cc{left:0;right:0;bottom:0;width:100%;border-radius:16px 16px 0 0;border-bottom:0;
-    padding:18px max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-right))}}
+    padding:12px max(16px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}}
   @media (prefers-reduced-motion:reduce){.alveo-cc,.alveo-cc .sw,.alveo-cc .sw::after{transition:none}}`;
   function banner() {
     if (document.querySelector(".alveo-cc")) return;
@@ -81,7 +85,7 @@
     const el = document.createElement("section");
     el.className = "alveo-cc"; el.setAttribute("role", "dialog"); el.setAttribute("aria-labelledby", "alveo-cc-t");
     el.innerHTML = `<h2 id="alveo-cc-t">Cookies</h2>
-      <p>We use analytics cookies to understand how people find Alveo. They're off unless you allow them. <a class="pp" href="https://getalveo.app/privacy.html">Privacy policy</a></p>
+      <p><span class="lg">We use analytics cookies to understand how people find Alveo. They're off unless you allow them.</span><span class="sm">Analytics cookies stay off unless you allow them.</span> <a class="pp" href="https://getalveo.app/privacy.html">Privacy policy</a></p>
       <div class="prefs" id="alveo-cc-prefs">
         <div class="opt"><div><b>Essential</b><span>Remembers this choice. Stored only in your browser.</span></div><span class="tag">Always on</span></div>
         <div class="opt"><div><b>Analytics</b><span>Google Analytics: pages visited and how you got here. No ads.</span></div>

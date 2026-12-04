@@ -96,13 +96,16 @@
   .cta-sub a { color: var(--ink-2); text-underline-offset: 3px; }
   .or { font-size: .85rem; color: var(--ink-3); margin: 10px 0 -8px; animation-delay: 1.78s; }
   .phone-only { display: none; }
-  .phone-note { display: none; font-size: .92rem; color: var(--ink); margin: 4px 0 -4px; animation-delay: 1.75s; }
+  .or-toggle { background: none; border: 0; padding: 0; margin: 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .3); }
+  .or-toggle:focus-visible { outline: 2px solid #ff2d2d; outline-offset: 3px; border-radius: 2px; }
   @media (hover: none) and (pointer: coarse) {
-    .phone-note { display: block; margin: 0; }
-    .phone-only { display: inline-flex; } span.phone-only { display: inline; }
+    .phone-only { display: inline-flex; } span.phone-only { display: inline; } button.or-toggle.phone-only { display: inline; }
     .desk-only { display: none; }
-    .mark { width: min(clamp(110px, 28vw, 170px), 20svh * 594 / 715); }
+    .mark { width: min(clamp(96px, 24vw, 140px), 15svh * 594 / 715); }      /* smaller lungs so the button lands higher */
     .stage { gap: 16px; }
+    .cta { margin: 14px 0 10px; gap: 10px; }                                 /* room around the red button */
+    #notify:not(.open) { display: none; }                                   /* waitlist opens from the small link */
+    .or { margin: 4px 0 0; }
   }
   @media (max-width: 420px) { form { flex-direction: column; } form input { flex: none; } form button { width: 100%; }
     .soon { font-size: .66rem; letter-spacing: .07em; padding: 7px 12px; gap: .35em; } }
@@ -119,7 +122,7 @@
     #smoke { display: none; }
   }
 </style>
-<script src="site.js?v=389094a9" defer></script>
+<script src="site.js?v=617602a2" defer></script>
 </head>
 <body>
 <canvas id="smoke" aria-hidden="true"></canvas>
@@ -136,11 +139,10 @@
   <span class="soon">Coming soon to <span class="os"><svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac</span></span>
   <div class="cta">
     <a class="beta-btn desk-only" id="betaBtn" href="https://beta.getalveo.app">Request beta access</a>
-    <p class="phone-note">Alveo is a Mac app. Send yourself the link, then open it on your Mac.</p>
     <button type="button" class="beta-btn phone-only" id="sendLink">Send me the link for my Mac</button>
-    <p class="cta-sub">Private beta · Mac · US, 18+<span class="phone-only"> · <a href="https://beta.getalveo.app">open the beta page</a></span></p>
+    <p class="cta-sub">Private beta<span class="desk-only"> · Mac</span> · US, 18+<span class="phone-only"> · <a href="https://beta.getalveo.app">open the beta page</a></span></p>
   </div>
-  <p class="or">Or get an email when Alveo launches:</p>
+  <p class="or"><span class="desk-only">Or get an email when Alveo launches:</span><button type="button" class="or-toggle phone-only" id="orToggle" aria-expanded="false" aria-controls="notify">Or get an email when Alveo launches</button></p>
   <form id="notify" novalidate>
     <label for="email" class="sr">Email address</label>
     <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
@@ -169,6 +171,8 @@
   const form = document.getElementById("notify"), note = document.getElementById("note"), email = document.getElementById("email");
   const btn = document.getElementById("notify-btn"), loadedAt = Date.now();
   const PHONE = matchMedia("(hover: none) and (pointer: coarse)");
+  const orToggle = document.getElementById("orToggle");                      // phones: the waitlist opens from a small link
+  orToggle.addEventListener("click", () => { form.classList.add("open"); orToggle.setAttribute("aria-expanded", "true"); email.focus(); });
   const BETA = "https://beta.getalveo.app";
   document.getElementById("betaBtn").addEventListener("click", () => window.alveoTrack && alveoTrack("beta_click"));
   document.getElementById("sendLink").addEventListener("click", async () => {      // phone visitors: get the link onto their Mac
