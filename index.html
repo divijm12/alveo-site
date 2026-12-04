@@ -93,6 +93,7 @@
   .beta-btn:hover { background: #ff2d2d; } .beta-btn:active { transform: scale(.97); background: #c40c1c; }
   .beta-btn:focus-visible { outline: 2px solid #ff2d2d; outline-offset: 3px; }
   .cta-sub { font-size: .8rem; color: var(--ink-3); margin: 0; }
+  .cta-note { font-size: .88rem; color: var(--ink-2); margin: 0; }
   .cta-sub a { color: var(--ink-2); text-underline-offset: 3px; }
   .or { font-size: .85rem; color: var(--ink-3); margin: 10px 0 -8px; animation-delay: 1.78s; }
   .phone-only { display: none; }
@@ -138,9 +139,9 @@
   <p class="caveat">Runs on your computer<span class="sep" aria-hidden="true"> · </span>Can miss some puffs</p>
   <span class="soon">Coming soon to <span class="os"><svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac</span></span>
   <div class="cta">
-    <a class="beta-btn desk-only" id="betaBtn" href="https://beta.getalveo.app">Request beta access</a>
-    <button type="button" class="beta-btn phone-only" id="sendLink">Send me the link for my Mac</button>
-    <p class="cta-sub">Private beta<span class="desk-only"> · Mac</span> · US, 18+<span class="phone-only"> · <a href="https://beta.getalveo.app">open the beta page</a></span></p>
+    <a class="beta-btn" id="betaBtn" href="https://beta.getalveo.app">Request beta access</a>
+    <p class="cta-note phone-only">We'll email your invite. Open it on your Mac.</p>
+    <p class="cta-sub">Private beta<span class="desk-only"> · Mac</span> · US, 18+</p>
   </div>
   <p class="or"><span class="desk-only">Or get an email when Alveo launches:</span><button type="button" class="or-toggle phone-only" id="orToggle" aria-expanded="false" aria-controls="notify">Or get an email when Alveo launches</button></p>
   <form id="notify" novalidate>
@@ -173,14 +174,7 @@
   const PHONE = matchMedia("(hover: none) and (pointer: coarse)");
   const orToggle = document.getElementById("orToggle");                      // phones: the waitlist opens from a small link
   orToggle.addEventListener("click", () => { form.classList.add("open"); orToggle.setAttribute("aria-expanded", "true"); email.focus(); });
-  const BETA = "https://beta.getalveo.app";
   document.getElementById("betaBtn").addEventListener("click", () => window.alveoTrack && alveoTrack("beta_click"));
-  document.getElementById("sendLink").addEventListener("click", async () => {      // phone visitors: get the link onto their Mac
-    window.alveoTrack && alveoTrack("beta_link_send");
-    const text = "Alveo private beta (Mac). Open this on your Mac to request access:";
-    if (navigator.share) { try { await navigator.share({ title: "Alveo private beta", text, url: BETA }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-    location.href = "mailto:?subject=" + encodeURIComponent("Alveo beta link for my Mac") + "&body=" + encodeURIComponent(text + "\n" + BETA);
-  });           // phones/tablets: Alveo needs a Mac, so tag these signups "mobile"
   const say = (text, cls) => { note.textContent = text; note.className = "note " + (cls || ""); };
   if (form) form.addEventListener("submit", async e => {
     e.preventDefault();
